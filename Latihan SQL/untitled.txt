@@ -1,0 +1,44 @@
+--case
+--when kondisi 1 then_nilai_1
+--.....
+--END AS nama_kolom_baru
+
+--membuah nilai baru berdasarkan sebuah kondisi yang kita tentukan
+SELECT
+ status, 
+ CASE
+  WHEN status = 'Complete' then 'selesai'
+  WHEN status = 'shipped' then 'dikirim' 
+  WHEN status = 'Processing' then 'diproses'
+  when status = 'canceled' then 'dibatalkan'
+  when status = 'returned' then 'dikembalikan'
+  else 'status lain'
+END AS status_category
+FROM `bigquery-public-data.thelook_ecommerce.orders` 
+group by 1, 2;
+
+SELECT 
+  order_id, 
+  num_of_item,
+  CASE 
+    WHEN num_of_item <= 2 THEN 'Sedikit'
+    WHEN num_of_item <= 4 THEN 'Sedang'
+    ELSE 'Banyak'
+  END AS item_category
+FROM `bigquery-public-data.thelook_ecommerce.orders`
+LIMIT 100;
+
+-- LEFT JOIN 
+-- mempertahankan seluruh baris di table kiri 
+-- jika tidak ada pasangan di table kanan maka nilai nya null 
+-- Table sebelah kiri ditulis setelah FROM 
+-- Contoh: semua pelanggan tetap muncul, meski belum pernah order
+SELECT
+    u.id,
+    u.first_name,
+    u.last_name,
+    o.order_id,
+    o.status
+FROM `bigquery-public-data.thelook_ecommerce.users` AS u          # table kiri
+LEFT JOIN `bigquery-public-data.thelook_ecommerce.orders` AS o   # table kanan
+    ON u.id = o.user_id;
